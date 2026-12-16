@@ -1,0 +1,62 @@
+/* Entire column stacks rows vertically and scrolls horizontally as one unit */
+.column-scroll {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 12px !important;
+}
+
+/* Each render_row stays on a single horizontal line and expands to its content */
+.row-strip {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    gap: 12px !important;
+}
+
+/* Each panel group fits its inner textboxes without wrapping */
+.group-panel {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+}
+
+/* Prevent Gradio block wrappers from clipping or scrolling internally */
+.group-panel .block,
+.group-panel .block > div,
+.group-panel .form,
+.group-panel label {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+/* Keep input text on one line with no vertical scrollbar */
+.group-panel input,
+.group-panel textarea {
+    width: auto !important;
+    min-width: 6ch !important;
+    max-width: none !important;
+    overflow-x: visible !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    resize: none !important;
+    field-sizing: content;
+}
