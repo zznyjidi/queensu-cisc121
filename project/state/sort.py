@@ -15,9 +15,9 @@ class stop_list_tree_node:
     sub_node: list[stop_list_tree_node] = field(default_factory=list)
 
 
-def step_quick_sort_split(node: stop_list_tree_node, pivot: stop | None = None):
-    if len(node.l) < 2:
-        return
+def step_quick_sort_split(node: stop_list_tree_node, pivot: stop | None = None) -> stop_list_tree_node:
+    if len(node.l) < 2 and pivot is None:
+        return node
     if pivot is None:
         pivot = node.l[len(node.l) // 2]
     left, right = [], []
@@ -33,8 +33,10 @@ def step_quick_sort_split(node: stop_list_tree_node, pivot: stop | None = None):
         stop_list_tree_node([pivot]),
         stop_list_tree_node(right),
     ]
+    return node
 
 
-def step_quick_sort_merge(node: stop_list_tree_node):
+def step_quick_sort_merge(node: stop_list_tree_node) -> stop_list_tree_node:
     node.l = [stop for n in node.sub_node for stop in n.l]
     node.sub_node = []
+    return node
