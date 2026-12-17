@@ -56,7 +56,7 @@ if __name__ == "__main__":
             stop_name = gr.Textbox(label="Stop Name")
             crowd_count = gr.Number(label="Crowd Count")
             with gr.Row():
-                add_button = gr.Button("Add")
+                add_button = gr.Button("Add/Modify")
                 step_button = gr.Button("Step")
             queued_operations = gr.DataFrame(label="Pending Changes", headers=["Stop Name", "Crowd Count"])
 
