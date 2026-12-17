@@ -35,7 +35,7 @@ def unpack_tree(node: stop_list_tree_node, pivot: stop | None = None) -> tuple[l
         l_pivot = [pivot]
         layers[0].append(l_pivot)
         if len(layers) > 1:
-            links.append((l_pivot, layers[1][1]))
+            links[1] = (l_pivot, layers[1][1])
 
     return layers, links
 
