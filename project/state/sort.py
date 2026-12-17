@@ -1,4 +1,5 @@
-import itertools
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 
 
@@ -11,14 +12,14 @@ class stop:
 @dataclass
 class stop_list_tree_node:
     l: list[stop]
-    sub_node: list = field(default_factory=list)
+    sub_node: list[stop_list_tree_node] = field(default_factory=list)
 
 
 def step_quick_sort_split(node: stop_list_tree_node, pivot: stop | None = None):
     if len(node.l) < 2:
         return
     if pivot is None:
-        pivot = node.l[-1]
+        pivot = node.l[len(node.l) // 2]
     left, right = [], []
     for i in node.l:
         if i.name == pivot.name:
@@ -27,9 +28,13 @@ def step_quick_sort_split(node: stop_list_tree_node, pivot: stop | None = None):
             left.append(i)
         else:
             right.append(i)
-    node.sub_node = [left, [pivot], right]
+    node.sub_node = [
+        stop_list_tree_node(left),
+        stop_list_tree_node([pivot]),
+        stop_list_tree_node(right),
+    ]
 
 
 def step_quick_sort_merge(node: stop_list_tree_node):
-    node.l = list(itertools.chain.from_iterable(node.sub_node))
+    node.l = [stop for n in node.sub_node for stop in n.l]
     node.sub_node = []
