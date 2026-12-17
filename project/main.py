@@ -36,7 +36,9 @@ def step_operation(operation_queue: list[sort.stop], obj_queue: list[list[sort.s
             pivot = None
         else:
             sort.step_quick_sort_split(node, pivot)
-            obj_queue.append(node.sub_node)
+            obj_merge = all(len(obj.l) <= 1 for obj in node.sub_node)
+            if not obj_merge:
+                obj_queue.append(node.sub_node)
 
     return operation_queue, obj_queue, obj_merge, node, pivot
 
