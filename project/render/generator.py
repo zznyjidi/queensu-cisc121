@@ -53,7 +53,7 @@ def to_mermaid_elements(element: list | stop, names: dict[int, str]) -> str:
 
 
 def to_mermaid_links(links: list[tuple], names: dict[int, str]) -> str:
-    return "\n".join([mermaid.link(names[id(e1)], names[id(e2)]) for e1, e2 in links])
+    return "\n".join([mermaid.link(names[id(e1)], names[id(e2)]) for e1, e2 in links if e2])
 
 
 def generate_markdown(node: stop_list_tree_node, pivot: stop | None = None) -> str:
