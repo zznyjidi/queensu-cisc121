@@ -1,3 +1,5 @@
+import os
+
 import gradio as gr
 from render import generator
 from state import sort
@@ -67,4 +69,4 @@ if __name__ == "__main__":
         gr.on([app.load, operation_queue.change], lambda l: [[lo.name, lo.crowd_count] for lo in l], operation_queue, queued_operations)
         gr.on([obj_merge.change, obj_queue.change], generator.generate_markdown, (node, pivot), graph)
 
-    app.launch()
+    app.launch(server_name=os.environ.get("GRADIO_IP", "0.0.0.0"), server_port=int(os.environ.get("PORT", "7860")))
